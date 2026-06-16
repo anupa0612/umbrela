@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offers &amp; Deals — Umbrela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#000;
+  --white:#fff;
+  --gray-bg:#f5f5f5;
+  --gray-200:#e5e7eb;
+  --gray-400:#9ca3af;
+  --gray-500:#6b7280;
+  --gray-700:#374151;
+  --footer:#1e1e1e;
+  --green:#22c55e;
+  --green-dark:#15803d;
+  --max-w:1312px;
+}
+
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--gray-bg);color:var(--black);min-height:100vh;display:flex;flex-direction:column}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:var(--black);border-bottom:1px solid transparent}
+.nav-inner{max-width:var(--max-w);margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+@media(min-width:768px){.nav-inner{padding:0 24px}}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-u{width:21px;height:21px;flex-shrink:0}
+.logo-u path{fill:none;stroke:url(#logoGrad);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.logo-text{font-size:18px;font-weight:600;color:var(--white);text-transform:capitalize}
+.nav-links{display:none;align-items:center;gap:4px}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{
+  padding:8px 12px;font-size:16px;font-weight:400;color:#e5e7eb;
+  text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a.active{color:var(--white);border-bottom:1px solid var(--white)}
+.nav-right{display:none;align-items:center;gap:12px}
+@media(min-width:768px){.nav-right{display:flex}}
+.nav-login{color:var(--white);font-size:16px;display:flex;align-items:center;gap:8px;text-decoration:none;background:none;border:none;cursor:pointer;font-family:inherit}
+.nav-login:hover{color:#d1d5db}
+.btn-signup{background:var(--white);color:#3b3b3b;padding:8px 16px;border-radius:6px;font-size:16px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:inherit;border:none;cursor:pointer;white-space:nowrap}
+.btn-signup:hover{background:#f3f4f6}
+.btn-feedback{
+  margin-left:8px;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.7);
+  background:transparent;color:var(--white);font-size:14px;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:background .2s,color .2s;
+}
+.btn-feedback:hover{background:var(--white);color:var(--black)}
+.menu-btn{display:flex;padding:8px;color:var(--white);background:none;border:none;cursor:pointer}
+@media(min-width:768px){.menu-btn{display:none}}
+
+/* Main */
+main{flex:1}
+.page-wrap{max-width:var(--max-w);margin:0 auto;padding:32px 16px 48px}
+@media(min-width:768px){.page-wrap{padding:40px 24px 64px}}
+
+.page-header{margin-bottom:28px}
+.page-header h1{font-size:clamp(26px,3vw,32px);font-weight:700;margin-bottom:8px}
+.page-header p{font-size:15px;color:var(--gray-500);max-width:560px;line-height:1.55}
+
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  margin-bottom:24px;
+}
+.search-box{
+  flex:1;min-width:200px;display:flex;align-items:center;gap:10px;
+  background:var(--white);border:1px solid var(--gray-200);border-radius:10px;
+  padding:10px 14px;
+}
+.search-box input{flex:1;border:none;outline:none;font-family:inherit;font-size:14px;background:transparent}
+.search-box svg{color:var(--gray-400);flex-shrink:0}
+.filter-select{
+  padding:10px 14px;border:1px solid var(--gray-200);border-radius:10px;
+  font-family:inherit;font-size:14px;background:var(--white);cursor:pointer;outline:none;
+}
+
+.category-tabs{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;
+}
+.cat-tab{
+  padding:8px 16px;border-radius:999px;border:1px solid var(--gray-200);
+  background:var(--white);font-family:inherit;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .2s;color:var(--gray-700);
+}
+.cat-tab:hover{border-color:var(--gray-400)}
+.cat-tab.active{background:var(--black);color:var(--white);border-color:var(--black)}
+
+.offers-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;
+}
+
+.offer-card{
+  background:var(--white);border-radius:14px;overflow:hidden;
+  border:1px solid var(--gray-200);transition:transform .2s,box-shadow .2s;
+  display:flex;flex-direction:column;
+}
+.offer-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+
+.offer-img{
+  position:relative;height:160px;background:linear-gradient(135deg,#f0f0f0,#e0e0e0);
+  display:flex;align-items:center;justify-content:center;
+}
+.offer-img svg{color:var(--gray-400);width:48px;height:48px}
+.discount-badge{
+  position:absolute;top:12px;left:12px;
+  background:#ef4444;color:var(--white);font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:6px;
+}
+.fav-btn{
+  position:absolute;top:12px;right:12px;width:32px;height:32px;
+  border-radius:50%;background:rgba(255,255,255,.9);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:var(--gray-500);
+}
+.fav-btn:hover{color:#ef4444}
+
+.offer-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.offer-vendor{font-size:12px;color:var(--gray-500);margin-bottom:6px}
+.offer-body h3{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.offer-prices{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.price-sale{font-size:18px;font-weight:700}
+.price-old{font-size:14px;color:var(--gray-400);text-decoration:line-through}
+.offer-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.meta-tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#f0fdf4;color:var(--green-dark)}
+.meta-tag.blue{background:#eff6ff;color:#1d4ed8}
+.offer-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.offer-expiry{font-size:12px;color:var(--gray-500)}
+.btn-view{
+  padding:8px 16px;background:var(--black);color:var(--white);border:none;
+  border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;
+}
+.btn-view:hover{opacity:.88}
+
+.loading-overlay{
+  display:none;position:fixed;inset:0;z-index:40;
+  background:var(--gray-bg);align-items:center;justify-content:center;flex-direction:column;gap:12px;
+}
+.loading-overlay.show{display:flex}
+.spinner{width:24px;height:24px;border:2px solid #e5e7eb;border-top-color:#6d6d6d;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;font-weight:500;color:#6d6d6d}
+
+.empty-state{
+  display:none;text-align:center;padding:64px 24px;
+  background:var(--white);border-radius:14px;border:1px solid var(--gray-200);
+}
+.empty-state.show{display:block}
+.empty-state h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.empty-state p{color:var(--gray-500);font-size:14px}
+
+/* Footer */
+footer{background:var(--footer);color:var(--white);margin-top:auto}
+.footer-inner{max-width:var(--max-w);margin:0 auto;padding:56px 32px 32px}
+@media(min-width:768px){.footer-inner{padding:80px 32px 32px}}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:32px}
+@media(min-width:768px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.footer-brand p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.7);max-width:280px;margin-top:20px}
+.footer-col h4{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:12px;transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{
+  padding-top:32px;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+}
+.footer-bottom .fb-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.footer-bottom p{font-size:14px;color:rgba(255,255,255,.7)}
+.btn-share-feedback{
+  padding:0 20px;height:40px;border-radius:6px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:var(--white);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+}
+.btn-share-feedback:hover{background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <span class="loading-text">Loading offers...</span>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <svg class="logo-u" viewBox="0 0 80 80"><path d="M18 22 C18 22 18 58 40 58 C62 58 62 22 62 22"/></svg>
+      <span class="logo-text">Umbrela</span>
+    </a>
+    <div class="nav-links">
+      <a href="specialists.html">Find Professionals</a>
+      <a href="offers-deals.html" class="active">Offers &amp; Deals</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="nav-login">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        Login
+      </a>
+      <a href="index.html" class="btn-signup" id="goSignup">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Sign up
+      </a>
+      <button class="btn-feedback" type="button">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 014-4h4a4 4 0 014 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/></svg>
+        Feedback
+      </button>
+    </div>
+    <button class="menu-btn" aria-label="Toggle menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12h16M4 18h16M4 6h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <div class="page-wrap">
+    <div class="page-header">
+      <h1>Offers &amp; Deals</h1>
+      <p>Browse exclusive discounts on building materials, tools, and services from trusted suppliers across Sri Lanka.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="searchInput" placeholder="Search offers, products, or suppliers...">
+      </div>
+      <select class="filter-select" id="locationFilter">
+        <option value="">All locations</option>
+        <option value="colombo">Colombo</option>
+        <option value="kandy">Kandy</option>
+        <option value="galle">Galle</option>
+        <option value="jaffna">Jaffna</option>
+      </select>
+      <select class="filter-select" id="sortFilter">
+        <option value="newest">Newest first</option>
+        <option value="discount">Highest discount</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </div>
+
+    <div class="category-tabs" id="categoryTabs">
+      <button type="button" class="cat-tab active" data-cat="all">All</button>
+      <button type="button" class="cat-tab" data-cat="materials">Materials</button>
+      <button type="button" class="cat-tab" data-cat="tools">Tools &amp; Equipment</button>
+      <button type="button" class="cat-tab" data-cat="services">Services</button>
+      <button type="button" class="cat-tab" data-cat="interior">Interior</button>
+      <button type="button" class="cat-tab" data-cat="electrical">Electrical</button>
+    </div>
+
+    <div class="offers-grid" id="offersGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No offers found</h3>
+      <p>Try adjusting your search or filters to find more deals.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="logo-u" viewBox="0 0 80 80"><path d="M18 22 C18 22 18 58 40 58 C62 58 62 22 62 22"/></svg>
+          <span class="logo-text">Umbrela</span>
+        </a>
+        <p>Connect with trusted professionals to bring your construction and design projects to life.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="projects.html">Projects</a>
+        <a href="specialists.html">Find Professionals</a>
+        <a href="events.html">Events</a>
+        <a href="offers-deals.html">Offers &amp; Deals</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:contact@umbrela.com">contact@umbrela.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <div class="fb-label">Feedback</div>
+        <p>Share your feedback with Umbrela</p>
+      </div>
+      <button type="button" class="btn-share-feedback">Share Feedback</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var offers = [
+    {id:1,title:'Premium Cement — 50kg Bags (Bulk)',vendor:'BuildMart Lanka',category:'materials',location:'colombo',discount:15,sale:4250,original:5000,expiry:'Jun 30, 2026',tag:'Materials'},
+    {id:2,title:'DeWalt Cordless Drill Kit — 18V',vendor:'ToolHub Sri Lanka',category:'tools',location:'colombo',discount:20,sale:36000,original:45000,expiry:'Jul 15, 2026',tag:'Tools'},
+    {id:3,title:'Interior Design Consultation — 2 Hours',vendor:'SpaceCraft Studio',category:'interior',location:'kandy',discount:30,sale:7000,original:10000,expiry:'Aug 1, 2026',tag:'Interior'},
+    {id:4,title:'Electrical Wiring Package — Per Unit',vendor:'PowerLine Contractors',category:'electrical',location:'galle',discount:10,sale:135000,original:150000,expiry:'Sep 10, 2026',tag:'Electrical'},
+    {id:5,title:'River Sand — 1 Cube Delivery',vendor:'SandCo Supplies',category:'materials',location:'colombo',discount:12,sale:8800,original:10000,expiry:'Jun 25, 2026',tag:'Materials'},
+    {id:6,title:'Scaffolding Rental — Weekly Rate',vendor:'RentPro Equipment',category:'tools',location:'jaffna',discount:25,sale:15000,original:20000,expiry:'Jul 30, 2026',tag:'Equipment'},
+    {id:7,title:'Plumbing Installation — Bathroom Package',vendor:'AquaFix Services',category:'services',location:'kandy',discount:18,sale:82000,original:100000,expiry:'Aug 20, 2026',tag:'Services'},
+    {id:8,title:'Ceramic Floor Tiles — 60x60cm (sq.m)',vendor:'TileWorld Lanka',category:'materials',location:'galle',discount:22,sale:3900,original:5000,expiry:'Jul 5, 2026',tag:'Materials'},
+    {id:9,title:'3D Visualization — Single Room Render',vendor:'RenderPro Studio',category:'services',location:'colombo',discount:35,sale:6500,original:10000,expiry:'Jun 28, 2026',tag:'Services'}
+  ];
+
+  var grid = document.getElementById('offersGrid');
+  var emptyState = document.getElementById('emptyState');
+  var loadingOverlay = document.getElementById('loadingOverlay');
+  var activeCategory = 'all';
+  var searchQuery = '';
+  var locationFilter = '';
+
+  function formatPrice(n){
+    return 'LKR ' + n.toLocaleString('en-LK');
+  }
+
+  function renderOffers(list){
+    grid.innerHTML = '';
+    if(!list.length){
+      emptyState.classList.add('show');
+      return;
+    }
+    emptyState.classList.remove('show');
+    list.forEach(function(o){
+      var card = document.createElement('article');
+      card.className = 'offer-card';
+      card.innerHTML =
+        '<div class="offer-img">' +
+          '<span class="discount-badge">' + o.discount + '% OFF</span>' +
+          '<button type="button" class="fav-btn" aria-label="Save offer">' +
+            '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>' +
+          '</button>' +
+          '<svg fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>' +
+        '</div>' +
+        '<div class="offer-body">' +
+          '<p class="offer-vendor">' + o.vendor + '</p>' +
+          '<h3>' + o.title + '</h3>' +
+          '<div class="offer-prices">' +
+            '<span class="price-sale">' + formatPrice(o.sale) + '</span>' +
+            '<span class="price-old">' + formatPrice(o.original) + '</span>' +
+          '</div>' +
+          '<div class="offer-meta">' +
+            '<span class="meta-tag">' + o.tag + '</span>' +
+            '<span class="meta-tag blue">' + o.location.charAt(0).toUpperCase() + o.location.slice(1) + '</span>' +
+          '</div>' +
+          '<div class="offer-footer">' +
+            '<span class="offer-expiry">Expires ' + o.expiry + '</span>' +
+            '<button type="button" class="btn-view">View Deal</button>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function filterOffers(){
+    var list = offers.filter(function(o){
+      if(activeCategory !== 'all' && o.category !== activeCategory) return false;
+      if(locationFilter && o.location !== locationFilter) return false;
+      if(searchQuery){
+        var q = searchQuery.toLowerCase();
+        return o.title.toLowerCase().indexOf(q) >= 0 || o.vendor.toLowerCase().indexOf(q) >= 0;
+      }
+      return true;
+    });
+    var sort = document.getElementById('sortFilter').value;
+    if(sort === 'discount') list.sort(function(a,b){ return b.discount - a.discount; });
+    else if(sort === 'price-low') list.sort(function(a,b){ return a.sale - b.sale; });
+    else if(sort === 'price-high') list.sort(function(a,b){ return b.sale - a.sale; });
+    renderOffers(list);
+  }
+
+  document.getElementById('categoryTabs').addEventListener('click', function(e){
+    var tab = e.target.closest('.cat-tab');
+    if(!tab) return;
+    document.querySelectorAll('.cat-tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    activeCategory = tab.dataset.cat;
+    filterOffers();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function(e){
+    searchQuery = e.target.value.trim();
+    filterOffers();
+  });
+
+  document.getElementById('locationFilter').addEventListener('change', function(e){
+    locationFilter = e.target.value;
+    filterOffers();
+  });
+
+  document.getElementById('sortFilter').addEventListener('change', filterOffers);
+
+  loadingOverlay.classList.add('show');
+  setTimeout(function(){
+    loadingOverlay.classList.remove('show');
+    filterOffers();
+  }, 800);
+
+  var goSignup = document.getElementById('goSignup');
+  if(goSignup){
+    goSignup.addEventListener('click', function(){
+      sessionStorage.setItem('umbrela-open-signup', '1');
+    });
+  }
+})();
+</script>
+<script src="feedback-modal.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Professionals — Umbrela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#000;--white:#fff;--gray-bg:#f5f5f5;--gray-200:#e5e7eb;
+  --gray-400:#9ca3af;--gray-500:#6b7280;--gray-700:#374151;
+  --footer:#1e1e1e;--green:#22c55e;--green-dark:#15803d;--max-w:1312px;
+}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--gray-bg);color:var(--black);min-height:100vh;display:flex;flex-direction:column}
+
+nav{position:sticky;top:0;z-index:50;background:var(--black)}
+.nav-inner{max-width:var(--max-w);margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+@media(min-width:768px){.nav-inner{padding:0 24px}}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo img{width:21px;height:21px}
+.logo-text{font-size:18px;font-weight:600;color:var(--white);text-transform:capitalize}
+.nav-links{display:none;align-items:center;gap:4px}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{padding:8px 12px;font-size:16px;color:#e5e7eb;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a.active{color:var(--white);border-bottom:1px solid var(--white)}
+.nav-right{display:none;align-items:center;gap:12px}
+@media(min-width:768px){.nav-right{display:flex}}
+.nav-login{color:var(--white);font-size:16px;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:inherit}
+.nav-login:hover{color:#d1d5db}
+.btn-signup{background:var(--white);color:#3b3b3b;padding:8px 16px;border-radius:6px;font-size:16px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:inherit;white-space:nowrap}
+.btn-signup:hover{background:#f3f4f6}
+.btn-feedback{margin-left:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.7);background:transparent;color:var(--white);font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-feedback:hover{background:var(--white);color:var(--black)}
+.menu-btn{display:flex;padding:8px;color:var(--white);background:none;border:none;cursor:pointer}
+@media(min-width:768px){.menu-btn{display:none}}
+
+main{flex:1}
+.page-wrap{max-width:var(--max-w);margin:0 auto;padding:32px 16px 48px}
+@media(min-width:768px){.page-wrap{padding:40px 24px 64px}}
+
+.page-header{margin-bottom:28px}
+.page-header h1{font-size:clamp(26px,3vw,32px);font-weight:700;margin-bottom:8px}
+.page-header p{font-size:15px;color:var(--gray-500);max-width:620px;line-height:1.55}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.search-box{
+  flex:1;min-width:200px;display:flex;align-items:center;gap:10px;
+  background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:10px 14px;
+}
+.search-box input{flex:1;border:none;outline:none;font-family:inherit;font-size:14px;background:transparent}
+.search-box svg{color:var(--gray-400);flex-shrink:0}
+.filter-select{
+  padding:10px 14px;border:1px solid var(--gray-200);border-radius:10px;
+  font-family:inherit;font-size:14px;background:var(--white);cursor:pointer;outline:none;
+}
+
+.category-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.cat-tab{
+  padding:8px 16px;border-radius:999px;border:1px solid var(--gray-200);
+  background:var(--white);font-family:inherit;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .2s;color:var(--gray-700);
+}
+.cat-tab:hover{border-color:var(--gray-400)}
+.cat-tab.active{background:var(--black);color:var(--white);border-color:var(--black)}
+
+.results-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.results-count{font-size:14px;color:var(--gray-500)}
+
+.specialists-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+
+.spec-card{
+  background:var(--white);border-radius:14px;border:1px solid var(--gray-200);
+  padding:20px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.spec-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+
+.spec-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.spec-avatar{
+  width:52px;height:52px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;color:var(--white);
+}
+.spec-info{min-width:0;flex:1}
+.spec-name{font-size:16px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec-role{font-size:13px;color:var(--gray-500);margin-bottom:6px}
+.spec-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--gray-500)}
+.spec-rating{display:inline-flex;align-items:center;gap:4px;color:var(--black);font-weight:600}
+.spec-rating svg{color:#f59e0b}
+.verified{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;
+  color:var(--green-dark);background:#f0fdf4;padding:2px 8px;border-radius:999px;
+}
+
+.spec-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.spec-tag{font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px;background:#f3f4f6;color:var(--gray-700)}
+.spec-loc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray-500);margin-bottom:16px}
+.spec-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.spec-projects{font-size:12px;color:var(--gray-500)}
+.btn-profile{
+  padding:8px 16px;background:var(--black);color:var(--white);border:none;
+  border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;
+}
+.btn-profile:hover{opacity:.88}
+
+.loading-overlay{
+  display:none;position:fixed;inset:0;z-index:40;
+  background:var(--white);align-items:center;justify-content:center;flex-direction:column;gap:12px;
+}
+.loading-overlay.show{display:flex}
+.spinner{width:24px;height:24px;border:2px solid #e5e7eb;border-top-color:#6d6d6d;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;font-weight:500;color:#6d6d6d}
+
+.empty-state{
+  display:none;text-align:center;padding:64px 24px;
+  background:var(--white);border-radius:14px;border:1px solid var(--gray-200);
+}
+.empty-state.show{display:block}
+.empty-state h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.empty-state p{color:var(--gray-500);font-size:14px}
+
+footer{background:var(--footer);color:var(--white);margin-top:auto}
+.footer-inner{max-width:var(--max-w);margin:0 auto;padding:56px 32px 32px}
+@media(min-width:768px){.footer-inner{padding:80px 32px 32px}}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:32px}
+@media(min-width:768px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.footer-brand p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.7);max-width:280px;margin-top:20px}
+.footer-col h4{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:12px}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{padding-top:32px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.footer-bottom .fb-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.footer-bottom p{font-size:14px;color:rgba(255,255,255,.7)}
+.btn-share-feedback{padding:0 20px;height:40px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--white);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="loading-overlay show" id="loadingOverlay">
+  <div class="spinner"></div>
+  <span class="loading-text">Loading specialists...</span>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="https://umbrela-dev.s3.ap-south-1.amazonaws.com/public/static/logo.png" alt="Umbrela logo">
+      <span class="logo-text">Umbrela</span>
+    </a>
+    <div class="nav-links">
+      <a href="specialists.html" class="active">Find Professionals</a>
+      <a href="offers-deals.html">Offers &amp; Deals</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="nav-login">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        Login
+      </a>
+      <a href="index.html" class="btn-signup" id="goSignup">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Sign up
+      </a>
+      <button class="btn-feedback" type="button">Feedback</button>
+    </div>
+    <button class="menu-btn" aria-label="Toggle menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12h16M4 18h16M4 6h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <div class="page-wrap">
+    <div class="page-header">
+      <h1>Find Professionals</h1>
+      <p>Browse verified architects, engineers, and specialists across Sri Lanka. Connect with the right expert for your construction or design project.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="searchInput" placeholder="Search by name, skill, or specialty..." aria-label="Search professionals">
+      </div>
+      <select class="filter-select" id="locationFilter" aria-label="Filter by location">
+        <option value="">All locations</option>
+        <option value="colombo">Colombo</option>
+        <option value="kandy">Kandy</option>
+        <option value="galle">Galle</option>
+        <option value="jaffna">Jaffna</option>
+        <option value="negombo">Negombo</option>
+      </select>
+      <select class="filter-select" id="sortFilter" aria-label="Sort professionals">
+        <option value="rating">Highest rated</option>
+        <option value="projects">Most projects</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+
+    <div class="category-tabs" id="categoryTabs">
+      <button type="button" class="cat-tab active" data-cat="all">All</button>
+      <button type="button" class="cat-tab" data-cat="architect">Architects</button>
+      <button type="button" class="cat-tab" data-cat="designer">Designers</button>
+      <button type="button" class="cat-tab" data-cat="engineer">Engineers</button>
+      <button type="button" class="cat-tab" data-cat="interior-designer">Interior Designers</button>
+      <button type="button" class="cat-tab" data-cat="quantity-surveyor">Quantity Surveyors</button>
+      <button type="button" class="cat-tab" data-cat="3d-visualizer">3D Visualizers</button>
+    </div>
+
+    <div class="results-bar">
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+
+    <div class="specialists-grid" id="specialistsGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No professionals found</h3>
+      <p>Try adjusting your search or filters to find more specialists.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="https://umbrela-dev.s3.ap-south-1.amazonaws.com/public/static/logo.png" alt="Umbrela logo">
+          <span class="logo-text">Umbrela</span>
+        </a>
+        <p>Connect with trusted professionals to bring your construction and design projects to life.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="projects.html">Projects</a>
+        <a href="specialists.html">Find Professionals</a>
+        <a href="events.html">Events</a>
+        <a href="offers-deals.html">Offers &amp; Deals</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:contact@umbrela.com">contact@umbrela.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <div class="fb-label">Feedback</div>
+        <p>Share your feedback with Umbrela</p>
+      </div>
+      <button type="button" class="btn-share-feedback">Share Feedback</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var specialists = [
+    {id:1,name:'Amara Fernando',initials:'AF',color:'#2d5060',role:'Architect',category:'architect',location:'colombo',rating:4.9,projects:87,verified:true,tags:['Residential','Sustainable','AutoCAD']},
+    {id:2,name:'Ravi Mehta',initials:'RM',color:'#4a2830',role:'Architect',category:'architect',location:'colombo',rating:5.0,projects:134,verified:true,tags:['Commercial','High-Rise','BIM']},
+    {id:3,name:'Sofia Chen',initials:'SC',color:'#1a4030',role:'Interior Designer',category:'interior-designer',location:'kandy',rating:4.8,projects:61,verified:true,tags:['Hospitality','FF&E','3ds Max']},
+    {id:4,name:'Nimal Perera',initials:'NP',color:'#3d4a5c',role:'Structural Engineer',category:'engineer',location:'colombo',rating:4.7,projects:52,verified:true,tags:['Structural','ETABS','Concrete']},
+    {id:5,name:'Dilani Jayawardena',initials:'DJ',color:'#5c3d4a',role:'Designer',category:'designer',location:'galle',rating:4.9,projects:43,verified:true,tags:['Concept Design','SketchUp','Revit']},
+    {id:6,name:'Kasun Wickramasinghe',initials:'KW',color:'#2a4a3a',role:'Quantity Surveyor',category:'quantity-surveyor',location:'colombo',rating:4.6,projects:78,verified:true,tags:['Cost Planning','BOQ','Estimation']},
+    {id:7,name:'Priya Nair',initials:'PN',color:'#4a3d5c',role:'3D Visualizer',category:'3d-visualizer',location:'negombo',rating:4.9,projects:95,verified:true,tags:['V-Ray','Lumion','Exterior Renders']},
+    {id:8,name:'Tharindu Silva',initials:'TS',color:'#3a3a4a',role:'Draft Person',category:'designer',location:'kandy',rating:4.5,projects:38,verified:false,tags:['AutoCAD','Drafting','2D Plans']},
+    {id:9,name:'Anjali Rao',initials:'AR',color:'#504030',role:'Vastu Consultant',category:'designer',location:'jaffna',rating:4.8,projects:29,verified:true,tags:['Vastu','Planning','Consultation']},
+    {id:10,name:'Mohamed Hassan',initials:'MH',color:'#304050',role:'MEP Engineer',category:'engineer',location:'colombo',rating:4.7,projects:66,verified:true,tags:['HVAC','Electrical','Plumbing']},
+    {id:11,name:'Chathuri Mendis',initials:'CM',color:'#405030',role:'Architect',category:'architect',location:'galle',rating:4.8,projects:54,verified:true,tags:['Heritage','Renovation','Landscape']},
+    {id:12,name:'Devika Raj',initials:'DR',color:'#503040',role:'Interior Designer',category:'interior-designer',location:'colombo',rating:4.9,projects:72,verified:true,tags:['Residential','Minimalist','Lighting']}
+  ];
+
+  var grid = document.getElementById('specialistsGrid');
+  var emptyState = document.getElementById('emptyState');
+  var loadingOverlay = document.getElementById('loadingOverlay');
+  var resultsCount = document.getElementById('resultsCount');
+  var activeCategory = 'all';
+  var searchQuery = '';
+  var locationFilter = '';
+
+  function renderSpecialists(list){
+    grid.innerHTML = '';
+    resultsCount.textContent = list.length + ' professional' + (list.length !== 1 ? 's' : '') + ' found';
+    if(!list.length){
+      emptyState.classList.add('show');
+      return;
+    }
+    emptyState.classList.remove('show');
+    list.forEach(function(s){
+      var card = document.createElement('article');
+      card.className = 'spec-card';
+      var verifiedHtml = s.verified
+        ? '<span class="verified"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>'
+        : '';
+      var tagsHtml = s.tags.map(function(t){ return '<span class="spec-tag">' + t + '</span>'; }).join('');
+      card.innerHTML =
+        '<div class="spec-top">' +
+          '<div class="spec-avatar" style="background:' + s.color + '">' + s.initials + '</div>' +
+          '<div class="spec-info">' +
+            '<div class="spec-name">' + s.name + '</div>' +
+            '<div class="spec-role">' + s.role + '</div>' +
+            '<div class="spec-meta">' +
+              '<span class="spec-rating"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>' + s.rating.toFixed(1) + '</span>' +
+              verifiedHtml +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="spec-tags">' + tagsHtml + '</div>' +
+        '<div class="spec-loc">' +
+          '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-10a7 7 0 10-14 0c0 5.5 7 10 7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>' +
+          s.location.charAt(0).toUpperCase() + s.location.slice(1) +
+        '</div>' +
+        '<div class="spec-footer">' +
+          '<span class="spec-projects">' + s.projects + ' projects completed</span>' +
+          '<button type="button" class="btn-profile">View Profile</button>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function filterSpecialists(){
+    var list = specialists.filter(function(s){
+      if(activeCategory !== 'all' && s.category !== activeCategory) return false;
+      if(locationFilter && s.location !== locationFilter) return false;
+      if(searchQuery){
+        var q = searchQuery.toLowerCase();
+        var haystack = (s.name + ' ' + s.role + ' ' + s.tags.join(' ')).toLowerCase();
+        return haystack.indexOf(q) >= 0;
+      }
+      return true;
+    });
+    var sort = document.getElementById('sortFilter').value;
+    if(sort === 'rating') list.sort(function(a,b){ return b.rating - a.rating; });
+    else if(sort === 'projects') list.sort(function(a,b){ return b.projects - a.projects; });
+    else list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+    renderSpecialists(list);
+  }
+
+  document.getElementById('categoryTabs').addEventListener('click', function(e){
+    var tab = e.target.closest('.cat-tab');
+    if(!tab) return;
+    document.querySelectorAll('.cat-tab').forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    activeCategory = tab.dataset.cat;
+    filterSpecialists();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function(e){
+    searchQuery = e.target.value.trim();
+    filterSpecialists();
+  });
+
+  document.getElementById('locationFilter').addEventListener('change', function(e){
+    locationFilter = e.target.value;
+    filterSpecialists();
+  });
+
+  document.getElementById('sortFilter').addEventListener('change', filterSpecialists);
+
+  document.getElementById('goSignup').addEventListener('click', function(){
+    sessionStorage.setItem('umbrela-open-signup', '1');
+  });
+
+  setTimeout(function(){
+    loadingOverlay.classList.remove('show');
+    filterSpecialists();
+  }, 800);
+})();
+</script>
+<script src="feedback-modal.js"></script>
+</body>
+</html>

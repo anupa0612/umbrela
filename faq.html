@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Umbrela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#000;--white:#fff;--footer:#1e1e1e;--max-w:1312px;--hero-bg:#f0f4f8}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--white);color:#111827;min-height:100vh;display:flex;flex-direction:column}
+
+nav{position:sticky;top:0;z-index:50;background:var(--black)}
+.nav-inner{max-width:var(--max-w);margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+@media(min-width:768px){.nav-inner{padding:0 24px}}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo img{width:21px;height:21px}
+.logo-text{font-size:18px;font-weight:600;color:var(--white);text-transform:capitalize}
+.nav-links{display:none;align-items:center;gap:4px}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{padding:8px 12px;font-size:16px;color:#e5e7eb;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a.active{color:var(--white);border-bottom:1px solid var(--white)}
+.nav-right{display:none;align-items:center;gap:12px}
+@media(min-width:768px){.nav-right{display:flex}}
+.nav-login{color:var(--white);font-size:16px;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:inherit}
+.nav-login:hover{color:#d1d5db}
+.btn-signup{background:var(--white);color:#3b3b3b;padding:8px 16px;border-radius:6px;font-size:16px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:inherit;white-space:nowrap}
+.btn-signup:hover{background:#f3f4f6}
+.btn-feedback{margin-left:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.7);background:transparent;color:var(--white);font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-feedback:hover{background:var(--white);color:var(--black)}
+.menu-btn{display:flex;padding:8px;color:var(--white);background:none;border:none;cursor:pointer}
+@media(min-width:768px){.menu-btn{display:none}}
+
+main{flex:1}
+.page{min-height:calc(100vh - 56px);background:var(--white)}
+
+.faq-hero{background:var(--hero-bg);padding:64px 16px;text-align:center}
+.faq-hero-inner{max-width:672px;margin:0 auto}
+.faq-hero h1{font-size:clamp(28px,4vw,48px);font-weight:700;color:#111827;line-height:1.2}
+.faq-hero p{margin-top:16px;font-size:15px;color:#6b7280;line-height:1.6}
+
+.faq-main{padding:56px 16px}
+.faq-main-inner{max-width:768px;margin:0 auto}
+.faq-intro{text-align:center;margin-bottom:40px}
+.faq-intro h2{font-size:clamp(22px,3vw,30px);font-weight:700;color:#111827}
+.faq-intro p{margin-top:8px;font-size:14px;color:#6b7280}
+
+.faq-categories{display:flex;flex-direction:column;gap:40px}
+.faq-category{display:flex;flex-direction:column;gap:12px}
+.category-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:#374151}
+.category-head h3{font-size:18px;font-weight:600;color:#111827}
+
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
+.faq-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 20px;text-align:left;background:var(--white);border:none;cursor:pointer;
+  font-family:inherit;transition:background .2s;
+}
+.faq-trigger:hover{background:#f9fafb}
+.faq-trigger span{font-size:15px;font-weight:500;color:#111827;line-height:1.4;flex:1}
+.faq-trigger svg{width:16px;height:16px;color:#6b7280;flex-shrink:0;transition:transform .3s}
+.faq-item.open .faq-trigger svg{transform:rotate(180deg)}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-panel{max-height:400px}
+.faq-panel-inner{padding:4px 20px 20px;background:var(--white)}
+.faq-panel-inner p{font-size:14px;color:#6b7280;line-height:1.65}
+
+.quick-links{padding:64px 16px;border-top:1px solid #f3f4f6;background:var(--white)}
+.quick-links-inner{max-width:768px;margin:0 auto;text-align:center}
+.quick-links h2{font-size:clamp(22px,3vw,30px);font-weight:700;color:#111827}
+.quick-links > .quick-links-inner > p{margin-top:8px;font-size:14px;color:#6b7280}
+.links-grid{
+  margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+}
+@media(min-width:640px){.links-grid{grid-template-columns:repeat(4,1fr)}}
+.link-card{
+  border:1px solid #e5e7eb;border-radius:12px;padding:24px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;
+}
+.link-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.link-card svg{width:28px;height:28px;color:var(--black)}
+.link-card .title{font-size:14px;font-weight:600;color:#111827;margin-top:4px}
+.link-card .desc{font-size:12px;color:#6b7280;line-height:1.4}
+
+footer{background:var(--footer);color:var(--white);margin-top:auto}
+.footer-inner{max-width:var(--max-w);margin:0 auto;padding:56px 32px 32px}
+@media(min-width:768px){.footer-inner{padding:80px 32px 32px}}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:32px}
+@media(min-width:768px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.footer-brand p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.7);max-width:280px;margin-top:20px}
+.footer-col h4{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,.7);text-decoration:none;margin-bottom:12px}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{padding-top:32px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.footer-bottom .fb-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.footer-bottom p{font-size:14px;color:rgba(255,255,255,.7)}
+.btn-share-feedback{padding:0 20px;height:40px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--white);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="https://umbrela-dev.s3.ap-south-1.amazonaws.com/public/static/logo.png" alt="Umbrela logo">
+      <span class="logo-text">Umbrela</span>
+    </a>
+    <div class="nav-links">
+      <a href="specialists.html">Find Professionals</a>
+      <a href="offers-deals.html">Offers &amp; Deals</a>
+      <a href="faq.html" class="active">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="nav-login">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        Login
+      </a>
+      <a href="index.html" class="btn-signup" id="goSignup">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Sign up
+      </a>
+      <button class="btn-feedback" type="button">Feedback</button>
+    </div>
+    <button class="menu-btn" aria-label="Toggle menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12h16M4 18h16M4 6h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <div class="page">
+    <section class="faq-hero">
+      <div class="faq-hero-inner">
+        <h1>Frequently Asked Questions</h1>
+        <p>Find answers to common questions about Umbrela. Can't find what you're looking for? Our support team is here to help.</p>
+      </div>
+    </section>
+
+    <section class="faq-main">
+      <div class="faq-main-inner">
+        <div class="faq-intro">
+          <h2>Common Questions</h2>
+          <p>Browse through our frequently asked questions organized by category</p>
+        </div>
+
+        <div class="faq-categories">
+
+          <div class="faq-category">
+            <div class="category-head">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 3.128a4 4 0 010 7.744M22 21v-2a4 4 0 00-3-3.87"/></svg>
+              <h3>Getting Started</h3>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How do I get started with Umbrela?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Getting started is easy! Simply sign up for an account, choose whether you're a client or service provider, complete your profile, and start exploring our marketplace. Clients can post projects and browse contractors, while providers can showcase their work and bid on projects.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What types of services does Umbrela offer?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Umbrela connects clients with verified architects, contractors, interior designers, engineers, and other construction professionals. We also provide access to exclusive Offers &amp; Deals from construction materials and equipment suppliers.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Is Umbrela free to use?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Yes! Creating an account and browsing our platform is completely free. We only charge fees when projects are successfully completed through our platform, ensuring you only pay for value received.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-category">
+            <div class="category-head">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 01-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 011-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 011.52 0C14.51 3.81 17 5 19 5a1 1 0 011 1z"/><path d="M9 12l2 2 4-4"/></svg>
+              <h3>Account &amp; Verification</h3>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How does the verification process work?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>All service providers undergo a thorough verification process including identity verification, portfolio review, license validation, and reference checks. This ensures you're working with qualified, trustworthy professionals.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Can I change my account type later?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Yes, you can update your account type in your profile settings. However, changing from client to provider (or vice versa) will require going through the verification process again.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What information do I need to provide for verification?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>For service providers, we need: valid ID, business license, portfolio of previous work, professional references, and proof of insurance. Clients need basic contact information and project details.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-category">
+            <div class="category-head">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <h3>Projects &amp; Payments</h3>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How does the payment process work?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Payments are processed securely through our platform. Clients can pay via credit card, bank transfer, or other approved methods. Funds are held in escrow until project milestones are completed and approved.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What are Umbrela's fees?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>We charge a small platform fee (typically 3–5%) only when projects are successfully completed. This covers payment processing, dispute resolution, and platform maintenance. No hidden fees!</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How do I track my project progress?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Our platform provides real-time project tracking, milestone updates, photo documentation, and direct messaging with your contractor. You'll receive notifications for all important updates.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What if I'm not satisfied with the work?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>We have a comprehensive dispute resolution process. If you're not satisfied, you can request modifications, mediation, or in extreme cases, a refund. Our team will work with both parties to find a fair solution.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-category">
+            <div class="category-head">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <h3>Offers &amp; Deals</h3>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How do I find materials and equipment?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Browse our Offers &amp; Deals by category, location, or specific requirements. You can compare prices, read reviews, request samples, and contact suppliers directly. All suppliers are verified for quality and reliability.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Can I request samples before purchasing?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Yes! Many suppliers offer samples for a small fee. You can request samples directly through the platform, and they'll be delivered to your project site for evaluation.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What if materials arrive damaged or incorrect?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Our suppliers are committed to quality. If materials arrive damaged or don't match specifications, contact the supplier immediately. We'll help facilitate returns, exchanges, or refunds as needed.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-category">
+            <div class="category-head">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 104 16.1L2 22z"/></svg>
+              <h3>Support &amp; Communication</h3>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How can I contact customer support?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>You can reach our support team via live chat (available 24/7), email at support@umbrela.com, or phone at +94-11-XXX-XXXX. We typically respond within 2 hours during business hours.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Is there a mobile app available?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>Yes! Our mobile app is available for both iOS and Android. It provides full functionality including project management, messaging, photo sharing, and browsing Offers &amp; Deals.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How do I report a problem or concern?</span>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel"><div class="faq-panel-inner"><p>You can report issues through your dashboard, contact support directly, or use our feedback form. All reports are taken seriously and investigated promptly.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-links">
+      <div class="quick-links-inner">
+        <h2>Quick Links</h2>
+        <p>Popular resources and guides to help you get started</p>
+        <div class="links-grid">
+          <a href="offers-deals.html" class="link-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+            <p class="title">Offers &amp; Deals</p>
+            <p class="desc">Browse exclusive deals and discounts</p>
+          </a>
+          <a href="specialists.html" class="link-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+            <p class="title">Find Contractors</p>
+            <p class="desc">Connect with verified professionals</p>
+          </a>
+          <a href="index.html" class="link-card" id="postProject">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7Z"/><path d="M14 2v4a2 2 0 002 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>
+            <p class="title">Post Project</p>
+            <p class="desc">Get started with your project</p>
+          </a>
+          <a href="index.html" class="link-card" id="quickSignup">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <p class="title">Sign Up</p>
+            <p class="desc">Join our community today</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="https://umbrela-dev.s3.ap-south-1.amazonaws.com/public/static/logo.png" alt="Umbrela logo">
+          <span class="logo-text">Umbrela</span>
+        </a>
+        <p>Connect with trusted professionals to bring your construction and design projects to life.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="projects.html">Projects</a>
+        <a href="specialists.html">Find Professionals</a>
+        <a href="events.html">Events</a>
+        <a href="offers-deals.html">Offers &amp; Deals</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:contact@umbrela.com">contact@umbrela.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <div class="fb-label">Feedback</div>
+        <p>Share your feedback with Umbrela</p>
+      </div>
+      <button type="button" class="btn-share-feedback">Share Feedback</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-trigger').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(openItem){
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+document.getElementById('goSignup').addEventListener('click', function(){
+  sessionStorage.setItem('umbrela-open-signup', '1');
+});
+document.getElementById('quickSignup').addEventListener('click', function(){
+  sessionStorage.setItem('umbrela-open-signup', '1');
+});
+document.getElementById('postProject').addEventListener('click', function(){
+  sessionStorage.setItem('umbrela-open-signup', '1');
+});
+</script>
+<script src="feedback-modal.js"></script>
+</body>
+</html>
